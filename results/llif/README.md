@@ -48,7 +48,8 @@ as `results/crest-height/`).
   frame, and with the hip labels split at the sacral midline.
 - `scripts/revision1_label_checks.py` -> `data/revision1_label_checks.json`:
   prevalence after excluding cases identified by the bounds and label checks,
-  and both sensitivity comparisons.
+  prevalence without cases labeled as transitional, and both sensitivity
+  comparisons.
 - `scripts/revision1_figure4.py`: overlap of the two subsidence-related cutoffs.
 
 **Correction (December 2026):** the PI-LL flag in `ostk/llif_risk.py` and the

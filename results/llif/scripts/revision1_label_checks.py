@@ -1,5 +1,6 @@
 """Combine the plausibility bounds with the label-consistency checks and report
-prevalence before and after excluding the cases they identify, plus the
+prevalence before and after excluding the cases they identify, and after
+excluding cases the dataset labels as transitional (lstv_label), plus the
 roll-corrected and midline-split sensitivity comparisons for Yang crest height.
 
 Label checks (from data/qc_screen_full802.jsonl):
@@ -80,6 +81,9 @@ def main():
            "prevalence_all": prevalence(rows),
            "prevalence_after_bounds": prevalence([r for r in rows if r["case_id"] not in implausible]),
            "prevalence_after_all_checks": prevalence([r for r in rows if r["case_id"] not in excluded])}
+    normal = [r for r in rows if r["lstv"] == "normal"]
+    out["n_labeled_transitional"] = len(rows) - len(normal)
+    out["prevalence_without_labeled_transitional"] = prevalence(normal)
     base = {r["case_id"]: r["yang"] for r in rows}
     pel, mid = jsonl("crest_pelvis_frame_full802.jsonl"), jsonl("crest_midline_full802.jsonl")
     out["roll_corrected_vs_primary"] = compare(base, {c: yang(r, "yang_pelvis") for c, r in pel.items()})
