@@ -183,7 +183,7 @@ n_above = int((yang > 12).sum())
 a2.text(13.2, a2.get_ylim()[1] * 0.92, f"> 12 mm: {n_above}/{len(yang)} ({100 * n_above / len(yang):.1f}%)",
         fontsize=7, va="top", color=ACCENT)
 a2.set_xlabel("Crest height above L4-5 ventral disc midpoint (mm)")
-a2.set_ylabel("Patients (n)")
+a2.set_ylabel("Participants (n)")
 panel(a2, "B", -0.12)
 fig.tight_layout(w_pad=2.5)
 write_csv("Figure2A", ["case_id", "side", "crest_apex_level"], lvl_rows)
@@ -232,7 +232,8 @@ for cid, r in R.items():
     z = (H.get(cid) or {}).get("zhou_l1_l4_bmd") or {}
     if not (ok(y) and ok(p) and ok(z)):
         continue
-    k = (y["value"] > 12, p["schwab"]["PI-LL"] in ("+", "++"), z["value"] < 115.7)
+    # signed PI minus LL >= 10 deg (lordosis short of PI), not |PI-LL|
+    k = (y["value"] > 12, p["mismatch"]["pi_minus_ll"] >= 10.0, z["value"] < 115.7)
     combos[k] += 1
     per_case.append([cid, *[int(f) for f in k]])
 n_eval = sum(combos.values())

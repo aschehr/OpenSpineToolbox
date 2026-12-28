@@ -61,8 +61,12 @@ _LITERATURE_FLAGS = [
         "finding": ("PI-LL mismatch >=10 degrees (SRS-Schwab modifier '+' or '++') indicates "
                    "a sagittal-deformity severity grade at which single-level correction may "
                    "not restore alignment on its own."),
-        "value": lambda r: _get(r, "pi_ll", "mismatch", "abs_pi_minus_ll"),
-        "flagged": lambda r: _get(r, "pi_ll", "schwab", "PI-LL") in ("+", "++"),
+        # Signed PI minus LL: the Schwab modifier grades lordosis falling short
+        # of PI. `schwab["PI-LL"]` grades |PI-LL|, which would also flag
+        # hyperlordosis (LL exceeding PI by >=10 degrees) -- not this finding.
+        "value": lambda r: _get(r, "pi_ll", "mismatch", "pi_minus_ll"),
+        "flagged": lambda r: (None if _get(r, "pi_ll", "mismatch", "pi_minus_ll") is None
+                              else _get(r, "pi_ll", "mismatch", "pi_minus_ll") >= 10.0),
     },
     {
         "name": "zhou_l1_l4_bmd_below_115_7",
