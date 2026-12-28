@@ -36,6 +36,27 @@ as `results/crest-height/`).
   `/Users/ashleyschehr/OpenSpineToolbox` with the pinned v4 snapshot cached
   locally via `huggingface_hub`.
 
+## Full-cohort analyses (802 cases)
+
+- `scripts/revision1_analyses.py` -> `data/revision1_analyses.json`: prevalence
+  of each cutoff with Wilson 95% CIs, the combined crest-height and HU count,
+  results by scan position, sex and age, and anatomical plausibility bounds.
+- `scripts/revision1_qc_screen.py` -> `data/qc_screen_full802.jsonl`: per-case
+  values for the L4/L5 and left/right hip label-consistency checks.
+- `scripts/revision1_crest_pelvis_frame.py` and
+  `scripts/revision1_crest_midline.py`: crest measurements in a roll-corrected
+  frame, and with the hip labels split at the sacral midline.
+- `scripts/revision1_label_checks.py` -> `data/revision1_label_checks.json`:
+  prevalence after excluding cases identified by the bounds and label checks,
+  and both sensitivity comparisons.
+- `scripts/revision1_figure4.py`: overlap of the two subsidence-related cutoffs.
+
+**Correction (December 2026):** the PI-LL flag in `ostk/llif_risk.py` and the
+overlap figure previously used the absolute mismatch, |PI - LL| >= 10 degrees,
+which also counted cases whose lordosis exceeded pelvic incidence. Both now use
+the signed difference (PI minus LL), as the SRS-Schwab modifier is defined:
+306/800 cases (38.2%) rather than 351/800 (43.9%).
+
 ## Important caveat
 
 100 cases (99-100 for most parameters) is a real, empirical reference
