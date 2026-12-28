@@ -148,6 +148,45 @@
       ]
     }
   },
+  "n_labeled_transitional": 33,
+  "prevalence_without_labeled_transitional": {
+    "crest": {
+      "k": 180,
+      "n": 765,
+      "pct": 23.5,
+      "ci95": [
+        20.7,
+        26.7
+      ]
+    },
+    "pill": {
+      "k": 292,
+      "n": 767,
+      "pct": 38.1,
+      "ci95": [
+        34.7,
+        41.6
+      ]
+    },
+    "hu": {
+      "k": 118,
+      "n": 760,
+      "pct": 15.5,
+      "ci95": [
+        13.1,
+        18.3
+      ]
+    },
+    "crest_or_hu": {
+      "k": 264,
+      "n": 756,
+      "pct": 34.9,
+      "ci95": [
+        31.6,
+        38.4
+      ]
+    }
+  },
   "roll_corrected_vs_primary": {
     "n": 785,
     "mean_diff": 0.09,
